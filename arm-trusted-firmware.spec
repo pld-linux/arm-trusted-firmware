@@ -1,11 +1,14 @@
+%define		dtc_ver		1.8.1
 Summary:	ARM Trusted Firmware
 Name:		arm-trusted-firmware
-Version:	2.15.0
+Version:	2.16.0
 Release:	1
 License:	BSD
 Group:		Base/Kernel
 Source0:	https://github.com/ARM-software/arm-trusted-firmware/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	6751bc104328c2fc4f17b1adf21b8fcc
+# Source0-md5:	da8994f837e4a7272351cacbc87c4fc5
+Source1:	https://www.kernel.org/pub/software/utils/dtc/dtc-%{dtc_ver}.tar.xz
+# Source1-md5:	9753bdbf18763efef1f5ae8c0cecb5f6
 URL:		https://developer.arm.com/Tools%20and%20Software/Trusted%20Firmware-A
 BuildRequires:	crossarm-gcc
 BuildRequires:	dtc
@@ -13,6 +16,8 @@ BuildRequires:	libfdt-devel
 BuildRequires:	openssl-devel
 BuildRequires:	openssl-tools
 BuildRequires:	rpmbuild(macros) >= 1.750
+BuildRequires:	tar >= 1:1.22
+BuildRequires:	xz
 ExclusiveArch:	aarch64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -42,7 +47,10 @@ bootloaders such as u-boot. As such the binaries aren't of general
 interest to users.
 
 %prep
-%setup -q
+%setup -q -a1
+
+rmdir contrib/dtc
+%{__mv} dtc-%{dtc_ver} contrib/dtc
 
 %build
 for soc in rk3399 rk3588; do
